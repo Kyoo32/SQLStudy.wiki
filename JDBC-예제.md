@@ -1,10 +1,5 @@
 ## 데이터베이스 연동 확인
-```javascript
-<%@ page language="java" contentType="text/html; charset=EUC-KR" pageEncoding="EUC-KR" %>
-<%@ page import = "java.sql.*" %>                    <!-- JSP에서 JDBC의 객체를 사용하기 위해 java.sql 패키지를 import 한다 -->
-
-<%
-
+```java
 Connection conn = null;                                        // null로 초기화 한다.
 
 try{
@@ -20,15 +15,11 @@ out.println("제대로 연결되었습니다.");                            // �
 }catch(Exception e){                                                    // 예외가 발생하면 예외 상황을 처리한다.
 e.printStackTrace();
 }
-%>
+
 ```
 
 ### insert, update, delete
-```javascript
-<%@ page language="java" contentType="text/html; charset=EUC-KR" pageEncoding="EUC-KR" %>
-<%@ page import = "java.sql.*" %>                    <!-- JSP에서 JDBC의 객체를 사용하기 위해 java.sql 패키지를 import 한다 -->
-
-<%
+```java
 
 Connection conn = null;                                        // null로 초기화 한다.
 PreparedStatement pstmt = null;
@@ -59,20 +50,11 @@ out.println("member 테이블에 새로운 레코드 추가에 실패했습니�
 if(pstmt != null) try{pstmt.close();}catch(SQLException sqle){}            // PreparedStatement 객체 해제
 if(conn != null) try{conn.close();}catch(SQLException sqle){}            // Connection 해제
 }
-%>
+
 ```
 
 ### select
-```javascript
-<%@ page language="java" contentType="text/html; charset=EUC-KR" pageEncoding="EUC-KR" %>
-<%@ page import = "java.sql.*" %>                    <!-- JSP에서 JDBC의 객체를 사용하기 위해 java.sql 패키지를 import 한다 -->
-
-<html>
-<head></head>
-<body>
-<table width="550" border="1">
-<%
-
+```java
 Connection conn = null;                                        // null로 초기화 한다.
 PreparedStatement pstmt = null;
 
@@ -96,15 +78,7 @@ String id = rs.getString("id");
 String pw = rs.getString("pw");
 String name = rs.getString("name");
 Timestamp register = rs.getTimestamp("reg_date");
-%>
 
-<tr>
-<td width="100"><%=id%></td>
-<td width="100"><%=pw%></td>
-<td width="100"><%=name%></td>
-<td width="100"><%=register.toString()%></td>
-</tr>
-<%
 }
 
 }catch(Exception e){                                                    // 예외가 발생하면 예외 상황을 처리한다.
@@ -115,8 +89,5 @@ if(rs != null) try{rs.close();}catch(SQLException sqle){}            // Resultse
 if(pstmt != null) try{pstmt.close();}catch(SQLException sqle){}   // PreparedStatement 객체 해제
 if(conn != null) try{conn.close();}catch(SQLException sqle){}   // Connection 해제
 }
-%>
-</table>
-</body>
-</html>
+
 ```
