@@ -9,7 +9,8 @@
 (1) 1단계 (JDBC 드라이버 Load)
 - 인터페이스 드라이버(interface driver)를 구현(implements)하는 작업으로, Class 클래스의 forName() 메소드를 사용해서 드라이버를 로드한다. forName(String className) 메소드는 분자열로 주어진 클래스나 인터페이스 이름을 객체로 리턴한다.
 
-```java Class.forName("com.mysql.jdbc.Driver"); ```
+```java 
+Class.forName("com.mysql.jdbc.Driver"); ```
 
 (2) 2단계 (Connection 객체 생성)
 - Connection 객체를 연결하는 것으로 DriverManager에 등록된 각 드라이버들을 getConnection(String url) 메소드를 사용해서 식별한다. 이때 url 식별자와 같은 것을 찾아서 매핑(mapping)한다. 찾지 못하면 no suitable error 가 발생한다.
