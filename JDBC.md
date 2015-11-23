@@ -10,7 +10,8 @@
 - 인터페이스 드라이버(interface driver)를 구현(implements)하는 작업으로, Class 클래스의 forName() 메소드를 사용해서 드라이버를 로드한다. forName(String className) 메소드는 분자열로 주어진 클래스나 인터페이스 이름을 객체로 리턴한다.
 
 ```java 
-Class.forName("com.mysql.jdbc.Driver"); ```
+Class.forName("com.mysql.jdbc.Driver"); 
+```
 
 (2) 2단계 (Connection 객체 생성)
 - Connection 객체를 연결하는 것으로 DriverManager에 등록된 각 드라이버들을 getConnection(String url) 메소드를 사용해서 식별한다. 이때 url 식별자와 같은 것을 찾아서 매핑(mapping)한다. 찾지 못하면 no suitable error 가 발생한다.
@@ -21,13 +22,17 @@ Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/jspte
 - sql 쿼리를 생성/실행하며, 반환된 결과를 가져오게 할 작업 영역을 제공한다.
 - Statement 객체는 Connection 객체의 createStatement() 메소드를 사용하여 생성된다.
 
-```java Statement stmt = conn.createStatement();```
+```java 
+Statement stmt = conn.createStatement();
+```
 
 (4) 4단계 (Query 수행)
 - Statement 객체가 생성되면 Statement 객체의 executeQuery() 메소드나 executeUpdate() 메소드를 사용해서 쿼리를 처리한다.
 - stmt.executeQuery : recordSet 반환 => Select 문에서 사용
 
-```java ResultSet rs = stmt.executeQuery("select * from 소속기관");```
+```java 
+ResultSet rs = stmt.executeQuery("select * from 소속기관");
+```
 
 - stmt.executeUpdate() : 성공한 row 수 반환 => Insert문, Update문, Delete문에서 사용
 
