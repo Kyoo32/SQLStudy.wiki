@@ -39,7 +39,7 @@
 - ResultSet의 첫 번째 필드는 1 부터 시작한다.
 - 한 행이 처리되고 다음 행으로 이동 시 next() 메소드를 사용한다.
 
-> while(rs.next()){
-> out.println(rs.getString("id"));
-> out.println(rs.getString("passwd");
+> while(rs.next()){ <br />
+> out.println(rs.getString("id")); <br />
+> out.println(rs.getString("passwd"); <br />
 > }
