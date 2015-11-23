@@ -50,14 +50,14 @@ System.err.println(sqle);
 - setXxx(num, var) 메소드는 두 개의 매개 변수를 가지고 있다. num은 파라미터 인덱스로서 위치홀더와 대응된다. 첫번째 위치홀더에 대응되면 1이고 다음 위치홀더와 대응부터 1씩 값을 증가시키면 된다. var은 해당 필드에 저장할 데이터 값이다.
 - PreparedStatement 객체가 제공하는 setXxx(num, var) 메소드
 
-setString(int parameterIndex, String x)
-setInt(int parameterIndex, int x)
-setLong(int parameterIndex, long x)
-setObject(int parameterIndex, Object x)
-setDate(int parameterIndex, Date x)
-setTimestamp(int parameterIndex, Timestamp x)
-setDouble(int parameterIndex, double x)
-setFloat(int parameterIndex, float x)
+   - setString(int parameterIndex, String x)
+   - setInt(int parameterIndex, int x)
+   - setLong(int parameterIndex, long x)
+   - setObject(int parameterIndex, Object x)
+   - setDate(int parameterIndex, Date x)
+   - setTimestamp(int parameterIndex, Timestamp x)
+   - setDouble(int parameterIndex, double x)
+   - setFloat(int parameterIndex, float x)
 
 - PreparedStatement 객체를 사용하는 것이 Statement 객체를 사용하는 것보다 좋다.
 - PreparedStatement 객체의 장점
@@ -117,5 +117,5 @@ while(rs.next(){
 - ResultSet 객체에서 현재 행에서 필드명 혹은 레코드셋에서의 위치를 통해서 어떤 필드의 값을 가져올 수 있는데, 이때 getXxx() 메소드를 제공한다.
 - 해당 필드의 데이터 타입이 문자열이면 getString()이 되고, 해당 필드의 데이터 타입이 int이면 getInt()가 된다.
 
-getString()    getDate()    getBytes()    getDoutble()    
-getInt()    getTimestamp()    getObject()    getLong()
+   - getString()    getDate()    getBytes()    getDoutble()    
+   - getInt()    getTimestamp()    getObject()    getLong()
