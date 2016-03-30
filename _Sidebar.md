@@ -5,3 +5,6 @@
 
 # Flask AND Mysql
 * [[tutorial links]]
+
+# 기타
+* [[when you forget mysql password, 패스워드 분실시]]
